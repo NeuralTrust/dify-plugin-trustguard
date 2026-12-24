@@ -35,9 +35,6 @@ STATUS_ASK = "ask"
 STATUS_BLOCK = "block"
 STATUS_SKIP = "skip"
 KNOWN_STATUSES = {STATUS_ALLOW, STATUS_REPORT, STATUS_TRANSFORM, STATUS_ASK, STATUS_BLOCK, STATUS_SKIP}
-# Statuses that must stop the content. Unknown statuses are treated as blocking (fail closed).
-BLOCKING_STATUSES = {STATUS_BLOCK, STATUS_ASK}
-
 RETRYABLE_HTTP = {429, 502, 503, 504}
 
 
@@ -65,11 +62,13 @@ class Verdict:
 
     @property
     def blocked(self) -> bool:
-        return self.status in BLOCKING_STATUSES or self.status not in KNOWN_STATUSES
+        # Dify has no one to ask, so "ask" goes on. An unknown status fails closed.
+        return self.status == STATUS_BLOCK or self.status not in KNOWN_STATUSES
 
     @property
     def transformed(self) -> bool:
-        return self.status == STATUS_TRANSFORM and isinstance(self.transformed_payload, dict)
+        # An "ask" goes on, and still carries what another policy masked.
+        return self.status in {STATUS_TRANSFORM, STATUS_ASK} and isinstance(self.transformed_payload, dict)
 
 
 def normalize_base_url(value: str | None) -> str:

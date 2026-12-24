@@ -48,8 +48,8 @@ Tool outputs:
 | Variable | Meaning |
 | - | - |
 | `status` | `allow`, `report`, `transform`, `ask`, `block` or `skip` |
-| `blocked` | `true` for `block` and `ask` (and any unknown verdict) |
-| `safe_text` | Masked text on `transform`, empty when blocked, otherwise the original text |
+| `blocked` | `true` for `block` (and any unknown verdict). Dify has no one to ask, so `ask` goes on; branch on `status` to treat it apart |
+| `safe_text` | Masked text when the policy masked something, empty when blocked, otherwise the original text |
 | `evaluated` | `false` only when TrustGuard was unreachable and *Fail Open* was enabled |
 | `trace_id` | Same ID as the finding in TrustGuard **Activity** |
 | `findings` | Raw findings returned by TrustGuard |
@@ -64,7 +64,7 @@ The workflow wiring enforces the verdict: always connect the `blocked == true` b
 2. In Dify, **Settings → API Extension → Add**: paste the URL as *API Endpoint* and the same API Extension Key as *API Key*. Dify sends a `ping` to verify it.
 3. In your app, **Features → Content Moderation**: choose *API Extension*, select it, and enable *Review Input Content* and/or *Review Output Content*.
 
-Mapping: `block`/`ask` → `flagged: true, action: direct_output` with your blocked message; `transform` → `action: overridden` with the masked query, inputs or text; `allow`/`report`/`skip` → not flagged.
+Mapping: `block` → `flagged: true, action: direct_output` with your blocked message; `transform` → `action: overridden` with the masked query, inputs or text; `allow`/`report`/`ask`/`skip` → not flagged (an `ask` that carries masked text is `overridden` too).
 
 Limitations: Dify sends streamed output to moderation in ~100-character chunks, so output detectors see partial text; Dify does not pass conversation or user IDs to moderation extensions, so turns are not grouped by session.
 

@@ -70,7 +70,7 @@ output_schema:
       description: "TrustGuard verdict: allow, report, transform, ask, block or skip"
     blocked:
       type: boolean
-      description: "True when status is block or ask (or an unknown status). Branch on this in an IF/ELSE node."
+      description: "True when status is block (or an unknown status). Branch on this in an IF/ELSE node."
     safe_text:
       type: string
       description: "Text to forward: the masked text on transform, an empty string when blocked, otherwise the original text"

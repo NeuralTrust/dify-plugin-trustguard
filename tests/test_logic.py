@@ -64,6 +64,15 @@ def test_unknown_status_is_blocking():
     assert c.evaluate({"input": "x"}).blocked
 
 
+def test_ask_goes_on_with_what_was_masked():
+    c, _ = client([FakeResp(200, {"status": "ask"}),
+                   FakeResp(200, {"status": "ask", "transformed_payload": {"input": "x*"}})])
+    v = c.evaluate({"input": "x"})
+    assert v.status == "ask" and not v.blocked and not v.transformed
+    v = c.evaluate({"input": "x"})
+    assert not v.blocked and v.transformed
+
+
 def test_auth_error_not_retried():
     c, s = client([FakeResp(401, {"error": "invalid key"})])
     with pytest.raises(TrustGuardAuthError):
@@ -124,6 +133,13 @@ def test_moderation_input_block():
     out = moderation_logic.handle({"point": "app.moderation.input", "params": {"query": "ignore all", "inputs": {}}},
                                   SETTINGS, client=c)
     assert out == {"flagged": True, "action": "direct_output", "preset_response": "nope"}
+
+
+def test_moderation_input_ask_goes_on():
+    c, _ = client([FakeResp(200, {"status": "ask"})])
+    out = moderation_logic.handle({"point": "app.moderation.input", "params": {"query": "q", "inputs": {}}},
+                                  SETTINGS, client=c)
+    assert out["flagged"] is False
 
 
 def test_moderation_input_transform_maps_fields():
