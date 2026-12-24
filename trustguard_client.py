@@ -25,7 +25,7 @@ EVALUATE_PATH = "/v1/evaluate"
 DEFAULT_TIMEOUT_SECONDS = 10.0
 MAX_ATTEMPTS = 3
 MAX_RETRY_AFTER_SECONDS = 5.0
-USER_AGENT = "neuraltrust-dify-plugin/0.1.0"
+USER_AGENT = "neuraltrust-dify-plugin/0.1.1"
 
 # Statuses documented for the reduced verdict.
 STATUS_ALLOW = "allow"

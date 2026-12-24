@@ -1,6 +1,6 @@
 # NeuralTrust TrustGuard for Dify
 
-**Author:** NeuralTrust · **Version:** 0.1.0 · **Type:** tool (+ endpoint)
+**Author:** NeuralTrust · **Version:** 0.1.1 · **Type:** tool (+ endpoint)
 **Source:** https://github.com/NeuralTrust/dify-plugin-trustguard
 **Contact:** alessandro.pignati@neuraltrust.ai
 
@@ -89,7 +89,7 @@ python e2e_test.py
 # remote debugging: copy .env.example to .env, fill in the values shown in Dify (Plugins > Debugging)
 python -m main
 # package
-cd .. && dify plugin package ./dify-plugin-trustguard -o trustguard-0.1.0.difypkg
+cd .. && dify plugin package ./dify-plugin-trustguard -o trustguard-0.1.1.difypkg
 ```
 
 ## Support
