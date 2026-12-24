@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 # Marketplace org: must match the directory in langgenius/dify-plugins (neuraltrust/trustguard/)
 # and must not contain "dify" or "langgenius".

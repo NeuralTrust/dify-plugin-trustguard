@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are documented here. Versions follow `manifest.yaml`.
 
-## Unreleased
+## 0.1.1 – 2026-12-24
 
 - An `ask` verdict no longer blocks: Dify has no one to ask, so the text goes on (masked, if another policy masked it) and `status` stays `ask`. Set the policy to block to stop it, or branch on `status`.
 
